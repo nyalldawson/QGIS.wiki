@@ -2,3 +2,14 @@ Dumping ground for collating issues and enhancements for just the CORE processin
 
 There's a lot of bug reports related and it's hard to tell which are current/outdated/apply to 2.x/apply to 3.x only. But we want to make processing rock solid for 3.0, so let's use this space to collaborate and fix the mess for good :)
 
+* dissolve
+
+* intersection
+
+* union
+
+* difference
+
+* symmetrical difference
+
+* buffer
