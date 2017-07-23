@@ -13,3 +13,5 @@ There's a lot of bug reports related and it's hard to tell which are current/out
 * symmetrical difference
 
 * buffer
+
+* select/extract by location
