@@ -4,6 +4,51 @@ There's a lot of bug reports related and it's hard to tell which are current/out
 
 * dissolve
 
+Dissolve algorithm in QGIS compared to ArcGIS needs some love and optimizations to make it more robust facing invalid or on-the-edge geometries (topologically speaking). 
+Here is the list of working optimization found (checking means it's been ported into the alg):
+
+  - [] Explode multi part geometries, then collect them before running UnaryUnion will avoid many topology errors for all boundaries inside polygons to dissolve. Raw Union is a lot less smart.
+Using Postgis, what revealed a lot more robust for very large datasets:
+````
+select "tableA", "codeTableA", 
+        st_area(ST_UnaryUnion(st_collect(geom_intersection))) geomdissolvedarea, --Unary 
+        st_area(ST_UnaryUnion(st_collect(geom_intersection)))  / "areaObjectA" as ratio_couv
+
+        FROM
+
+        (
+        Select
+                'public.communes'::character varying "tableA",
+                a.code::character varying  "codeTableA",
+                b.code::character varying  "codeTableB",
+                'public.couv4g'::character varying "tableB",
+                st_intersection(st_snaptogrid(a.geom, 0.0001) , st_snaptogrid( ( CASE WHEN st_isvalid(b.geom) then b.geom ELSE st_makevalid(b.geom) END ), 0.0001))  as geom_intersection, -- snaptogrid to avoid some precision issues
+        FROM
+
+                    -- >>>>> dump all objects in tableA >>>
+                    (  select code_com::character varying code, (st_dump(geom)).geom geom  from public.communes   ) a
+
+            JOIN
+                (  -- >>>>> dump all objects in tableB >>>
+
+                select code_bds as code, st_dump(geom) from  public.couv4g 
+
+                 ) b
+            ON  (st_intersects(a.geom, b.geom)) -- spatial relation and index clause
+
+        ) as crosselem
+GROUP BY  "tableA",  "codeTableA", "areaObjectA" 
+
+````
+
+  - [] Raise GEOS version to 3.6.2 where an issue was fixed  : https://trac.osgeo.org/geos/ticket/837
+ 
+  - [] check for OGC validity before doing the UNION, and run makeValid in this case. 
+
+  Those three optimizations give a robust algorithm, but it appears to be still slower than ESxxx equivalent. 
+  
+
+
 * intersection
 
 * union
