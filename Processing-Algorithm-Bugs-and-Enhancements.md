@@ -50,8 +50,16 @@ GROUP BY  "tableA",  "codeTableA", "areaObjectA"
 
 
 * intersection
+new ticket (replaces older ones) here: https://issues.qgis.org/issues/17131
+sample project and datasets: https://issues.qgis.org/attachments/download/11399/union_intersection_test_datasets.zip
+
+results seems ok if within the input layers there are no overlaps (first test project/dataset). If within an input layer there are overlaps (second test project/dataset) then results are wrong (missing features and attributes).
 
 * union
+new ticket (replaces older ones) here: https://issues.qgis.org/issues/17131
+sample project and datasets: https://issues.qgis.org/attachments/download/11399/union_intersection_test_datasets.zip
+
+results are wrong (geometries and attributes).
 
 * difference
 
