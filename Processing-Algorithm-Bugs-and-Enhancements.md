@@ -63,6 +63,9 @@ sample project and datasets: https://issues.qgis.org/attachments/download/11399/
 
 results are wrong (geometries and attributes).
 
+Interesting new observation:
+https://issues.qgis.org/issues/17131#note-2
+
 * difference
 
 * symmetrical difference
