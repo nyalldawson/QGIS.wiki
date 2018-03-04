@@ -4,6 +4,7 @@
 - [ ] Line to curve (desegmentize - port from postgis)
 - [ ] sample raster at points
 - [ ] drape raster to z/m
+- [ ] point cluster (e.g. dbscan from turf/mapbox)
 
 Tricky stuff in qgis
 - [ ] linear referencing (single point per feature??? How to handle linework?)
