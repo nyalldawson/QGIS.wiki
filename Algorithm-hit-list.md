@@ -1,0 +1,10 @@
+- [ ] Rotate (expose from qgis API, optional point for centre)
+- [ ] Extrude (expose from qgis API)
+- [ ] Segmentize (expose from qgis API, one alg for each mode)
+- [ ] Line to curve (desegmentize - port from postgis)
+- [ ] sample raster at points
+- [ ] drape raster to z/m
+
+Tricky stuff in qgis
+- [ ] linear referencing (single point per feature??? How to handle linework?)
+- [ ] nearest- type joins. E.g. line to nearest feature
