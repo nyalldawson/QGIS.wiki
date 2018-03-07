@@ -1,6 +1,6 @@
-- [-] Rotate (expose from qgis API, optional point for centre)
+- [x] Rotate (expose from qgis API, optional point for centre)
 - [ ] Extrude (expose from qgis API)
-- [-] Segmentize (expose from qgis API, one alg for each mode)
+- [x] Segmentize (expose from qgis API, one alg for each mode)
 - [ ] Line to curve (desegmentize - port from postgis)
 - [ ] sample raster at points
 - [ ] drape raster to z/m
