@@ -1,5 +1,5 @@
 - [x] Rotate (expose from qgis API, optional point for centre)
-- [ ] Extrude (expose from qgis API)
+- [ ] ~~Extrude (expose from qgis API)~~ (QgsGeometry::extrude is not robust, and breaks for simple cases)
 - [x] Segmentize (expose from qgis API, one alg for each mode)
 - [ ] Line to curve (desegmentize - port from postgis)
 - [ ] sample raster at points
