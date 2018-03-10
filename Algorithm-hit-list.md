@@ -23,6 +23,10 @@ Missing algs from PostGIS:
 - [ ] ST_WrapX — Wrap a geometry around an X value.
 - [ ] ST_SwapOrdinates — Returns a version of the given geometry with given ordinate values swapped.
 
+Missing VECTOR algs from SAGA:
+
+Missing VECTOR algs from gvsig:
+
 
 Tricky stuff in qgis
 - [ ] linear referencing (single point per feature??? How to handle linework?)
