@@ -27,6 +27,7 @@ Missing VECTOR algs from SAGA:
 
 Missing VECTOR algs from gvsig:
 
+Missing algs from turf/mapbox:
 
 Tricky stuff in qgis
 - [ ] linear referencing (single point per feature??? How to handle linework?)
