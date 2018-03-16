@@ -5,7 +5,7 @@
 - [ ] sample raster at points
 - [ ] drape raster to z/m
 - [ ] point cluster (e.g. dbscan from turf/mapbox)
-- [ ] photos to points (extracts geotag from photo, creates point layer)
+- [x] photos to points (extracts geotag from photo, creates point layer)
 
 Missing algs from geos:
 - [ ] GEOSMinimumWidth_r (returns a LINESTRING geometry which represents the minimum diameter of the geometry. The minimum diameter is defined to be the width of the smallest band that contains the geometry, where a band is a strip of the plane defined by two parallel lines. This can be thought of as the smallest hole that the geometry can be moved through, with a single rotation.
