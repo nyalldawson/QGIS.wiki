@@ -1,7 +1,7 @@
 - [x] Rotate (expose from qgis API, optional point for centre)
 - [ ] ~~Extrude (expose from qgis API)~~ (QgsGeometry::extrude is not robust, and breaks for simple cases)
 - [x] Segmentize (expose from qgis API, one alg for each mode)
-- [ ] Line to curve (desegmentize - port from postgis)
+- [ ] Line to curve (desegmentize - port from postgis) (IN PROGRESS)
 - [ ] sample raster at points
 - [ ] drape raster to z/m
 - [ ] point cluster (e.g. dbscan from turf/mapbox)
@@ -18,16 +18,19 @@ Missing algs from PostGIS:
 - [ ] ST_ForcePolygonCCW — Orients all exterior rings counter-clockwise and all interior rings clockwise.
 - [ ] ST_ForcePolygonCW — Orients all exterior rings clockwise and all interior rings counter-clockwise.
 - [ ] ST_Scale — Scale a geometry by given factors.
-- [ ] ST_FlipCoordinates — Returns a version of the given geometry with X and Y axis flipped. Useful for people who have built latitude/longitude features and need to fix them.
+- [ ] ST_FlipCoordinates — Returns a version of the given geometry with X and Y axis flipped. Useful for people who have built latitude/longitude features and need to fix them. (IN PROGRESS)
 - [ ] ST_ShiftLongitude — Toggle geometry coordinates between -180..180 and 0..360 ranges.
 - [ ] ST_WrapX — Wrap a geometry around an X value.
 - [ ] ST_SwapOrdinates — Returns a version of the given geometry with given ordinate values swapped.
 
 Missing VECTOR algs from SAGA:
+ TODO
 
 Missing VECTOR algs from gvsig:
+ TODO
 
-Missing algs from turf/mapbox:
+Missing VECTOR algs from turf/mapbox:
+ TODO
 
 Tricky stuff in qgis
 - [ ] linear referencing (single point per feature??? How to handle linework?)
