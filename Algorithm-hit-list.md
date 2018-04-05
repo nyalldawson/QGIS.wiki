@@ -18,7 +18,7 @@ Missing algs from PostGIS:
 - [ ] ST_ForcePolygonCCW — Orients all exterior rings counter-clockwise and all interior rings clockwise.
 - [ ] ST_ForcePolygonCW — Orients all exterior rings clockwise and all interior rings counter-clockwise.
 - [ ] ST_Scale — Scale a geometry by given factors.
-- [ ] ST_FlipCoordinates — Returns a version of the given geometry with X and Y axis flipped. Useful for people who have built latitude/longitude features and need to fix them. (IN PROGRESS)
+- [x] ST_FlipCoordinates — Returns a version of the given geometry with X and Y axis flipped. Useful for people who have built latitude/longitude features and need to fix them.
 - [ ] ST_ShiftLongitude — Toggle geometry coordinates between -180..180 and 0..360 ranges.
 - [ ] ST_WrapX — Wrap a geometry around an X value.
 - [ ] ST_SwapOrdinates — Returns a version of the given geometry with given ordinate values swapped.
