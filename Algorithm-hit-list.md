@@ -4,9 +4,9 @@
 - [ ] Line to curve (desegmentize - port from postgis) (IN PROGRESS)
 - [ ] sample raster at points
 - [ ] drape raster to z/m
-- [ ] variable width buffer/tapered buffer
+- [x] variable width buffer/tapered buffer
 - [ ] alpha shapes
-- [ ] point cluster (e.g. dbscan from turf/mapbox)
+- [x] point cluster (e.g. dbscan from turf/mapbox)
 - [x] photos to points (extracts geotag from photo, creates point layer)
 
 Missing algs from geos:
