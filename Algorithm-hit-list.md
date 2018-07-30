@@ -2,8 +2,8 @@
 - [ ] ~~Extrude (expose from qgis API)~~ (QgsGeometry::extrude is not robust, and breaks for simple cases)
 - [x] Segmentize (expose from qgis API, one alg for each mode)
 - [ ] Line to curve (desegmentize - port from postgis) (IN PROGRESS)
-- [ ] sample raster at points
-- [ ] drape raster to z/m
+- [x] sample raster at points
+- [x] drape raster to z/m
 - [x] variable width buffer/tapered buffer
 - [ ] alpha shapes
 - [x] point cluster (e.g. dbscan from turf/mapbox)
