@@ -40,7 +40,7 @@ The following history classes will all reside within the GUI library. This is do
 
 ### QgsHistoryProviderRegistry
 
-A new registry, `QgsHistoryProviderRegistry`, will be created. A global instance of this registry will be available via `QgsApplication::historyProviderRegistry()`.
+A new registry, `QgsHistoryProviderRegistry`, will be created. A global instance of this registry will be available via `QgsGui::historyProviderRegistry()`.
 
 `QgsHistoryProviderRegistry` has a method to register history providers (see below):
 
