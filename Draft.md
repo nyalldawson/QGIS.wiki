@@ -36,6 +36,39 @@ A new abstract class QgsAbstractHistoryProvider
 
 QgsAbstractHistoryProvider subclasses would be created by each individual area of QGIS which wants to record entries in the history log.
 
+/**
+ * Returns the provider's unique key, which is used to associate existing history entries with the provider. 
+ */
+virtual QString key() const = 0;
+
+
+
+
+
+
+QgsHistoryProviderRegistry
+
+- addProvider( QgsAbstractHistoryProvider* provider SIP_TRANSFER )
+
+
+Entries would be added to the log by calling a `addEntry` in QgsHistroyProviderRegistry. Adding an entry requires both the provider key, and a QVariant representing the provider-specific content for that entry. The entry content is deliberately kept free-form, to allow individual providers the flexibility to store any required content without restriction. (It is anticipated that most entries will consist of QVariantMaps.)
+
+- addEntry( const QString& providerKey, const QVariant& entry, const HistoryEntryOptions& options );
+
+The HistoryEntryOptions is a simple struct, used to control how the entry will be handled. Initially the options will be:
+
+struct HistoryEntryOptions
+{
+  //! Whether the entry should be stored within the local history database
+  bool storeLocally;
+
+  //! Whether the entry should be stored inside the current project's history
+  bool storeInProject;
+};
+
+When an entry is added to the registry, it is recorded to the corresponding databases alongside the current timestamp, the QGIS version, the logged on user name and account name, and the entry's variant (stored as XML, using QgsXmlUtils to convert the variant to XML). 
+
+
 
 
 
