@@ -73,7 +73,7 @@ The `HistoryEntryOptions` is a simple struct, used to control how the entry will
       bool storeInProject;
     };
 
-When an entry is added to the registry, it is recorded to the corresponding databases (local and project, depending on the entry options specified) alongside the current timestamp, the QGIS version, the logged on user name and account name, and the entry's variant. The entry's variant is stored as XML, using `QgsXmlUtils` to convert the variant to XML.
+When an entry is added to the registry, it is recorded to the corresponding databases (local and project, depending on the entry options specified) alongside the provider id, current timestamp, the QGIS version, the logged on user name and account name, and the entry's variant. The entry's variant is stored as XML, using `QgsXmlUtils` to convert the variant to XML.
 
 It is the responsibility of individual providers to register entries whenever applicable. E.g. the processing provider will add entries to the registry whenever an algorithm is executed through the processing toolbox, a layout export provider will add entries from the corresponding methods in `QgsLayoutDesignerDialog`, etc.
 
