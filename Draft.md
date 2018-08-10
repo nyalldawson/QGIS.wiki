@@ -91,12 +91,6 @@ The `QgsAbstractHistoryProvider` class will have members:
     virtual QString id() const = 0;
 
     /**
-     * Returns true if the given \a entry matches the specified \a searchString, and
-     * should be shown in filtered results with that search string.
-     */
-    bool matchesString( const QVariant& entry, const QString& searchString );
-
-    /**
      * Creates a new history node for the given \a entry.
      */
     QgsHistoryEntryNode* createNodeForEntry( const QVariant& entry ) = 0 SIP_FACTORY;
@@ -139,6 +133,12 @@ When a user views the history log, the registry will call `createNodeForEntry` o
      * Actions should be parented to the specified \a parent widget.
      */
     virtual QList< QAction* > actions( QWidget* parent );
+
+    /**
+     * Returns true if the node matches the specified \a searchString, and
+     * should be shown in filtered results with that search string.
+     */
+    virtual bool matchesString( const QString& searchString );
 
 ### Application UI
 
