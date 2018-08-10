@@ -32,49 +32,94 @@ This is a highly desirable feature, given the ongoing trend toward open, account
 
 ## Proposed Solution
 
-A new abstract class QgsAbstractHistoryProvider
+The following history classes will all reside within the GUI library. This is done for two reasons:
 
-QgsAbstractHistoryProvider subclasses would be created by each individual area of QGIS which wants to record entries in the history log.
+- The types of entries recorded in the history are all directly related to user actions, and the history log is not intended to record actions performed by e.g. plugins or scripts.
 
-/**
- * Returns the provider's unique key, which is used to associate existing history entries with the provider. 
- */
-virtual QString key() const = 0;
+- History providers include gui related API, so keeping all the classes within the GUI library avoids GUI related API leaking into core, or requiring a more complex API with two separate registries and sets of classes for GUI/non-GUI.
 
+### QgsHistoryProviderRegistry
 
+A new registry, `QgsHistoryProviderRegistry`, will be created. A global instance of this registry will be available via `QgsApplication::historyProviderRegistry()`.
 
+`QgsHistoryProviderRegistry` has a method to register history providers (see below):
 
+    /**
+     * Adds a \a provider to the registry. Ownership of the provider is 
+     * transferred to the registry.
+     * Returns true if the provider was successfully added.
+     */
+    bool addProvider( QgsAbstractHistoryProvider* provider SIP_TRANSFER )
 
+Additionally, all the usual methods for looking up providers by id, removing providers, etc will be present in the registry.
 
-QgsHistoryProviderRegistry
+Individual history entries would be added to the log by calling a `addEntry` in `QgsHistoryProviderRegistry`. Adding an entry requires both the associated provider's ID, and a QVariant representing the provider-specific content for that entry. The entry content is deliberately kept free-form, to allow individual providers the flexibility to store any required content without restriction. (However, it is anticipated that most entries will consist of `QVariantMap`s.)
 
-- addProvider( QgsAbstractHistoryProvider* provider SIP_TRANSFER )
+    /**
+     * Adds an \a entry to the history logs.
+     * The \a providerId specifies the history provider responsible for this entry.
+     * Entry options are specified via the \a options argument.
+     */  
+    addEntry( const QString& providerId, const QVariant& entry, const HistoryEntryOptions& options );
 
+The `HistoryEntryOptions` is a simple struct, used to control how the entry will be handled. Initially the options will be:
 
-Entries would be added to the log by calling a `addEntry` in QgsHistroyProviderRegistry. Adding an entry requires both the provider key, and a QVariant representing the provider-specific content for that entry. The entry content is deliberately kept free-form, to allow individual providers the flexibility to store any required content without restriction. (It is anticipated that most entries will consist of QVariantMaps.)
+    struct HistoryEntryOptions
+    {
+      //! Whether the entry should be stored within the local history database
+      bool storeLocally;
+    
+      //! Whether the entry should be stored inside the current project's history
+      bool storeInProject;
+    };
 
-- addEntry( const QString& providerKey, const QVariant& entry, const HistoryEntryOptions& options );
+When an entry is added to the registry, it is recorded to the corresponding databases (local and project, depending on the entry options specified) alongside the current timestamp, the QGIS version, the logged on user name and account name, and the entry's variant. The entry's variant is stored as XML, using `QgsXmlUtils` to convert the variant to XML.
 
-The HistoryEntryOptions is a simple struct, used to control how the entry will be handled. Initially the options will be:
+It is the responsibility of individual providers to register entries whenever applicable. E.g. the processing provider will add entries to the registry whenever an algorithm is executed through the processing toolbox, a layout export provider will add entries from the corresponding methods in QgsLayoutDesignerDialog, etc.
 
-struct HistoryEntryOptions
-{
-  //! Whether the entry should be stored within the local history database
-  bool storeLocally;
+### QgsAbstractHistoryProvider
 
-  //! Whether the entry should be stored inside the current project's history
-  bool storeInProject;
-};
+A new abstract class `QgsAbstractHistoryProvider` will be created. `QgsAbstractHistoryProvider` subclasses will be created by each individual area of QGIS which wants to record entries in the history log (e.g. `QgsProcessingHistoryProvider`, `QgsLayoutExportHistoryProvider`, `QgsProjectLayerInteractionsHistoryProvider`).
 
-When an entry is added to the registry, it is recorded to the corresponding databases alongside the current timestamp, the QGIS version, the logged on user name and account name, and the entry's variant (stored as XML, using QgsXmlUtils to convert the variant to XML). 
+The `QgsAbstractHistoryProvider` class will have members:
 
+    /**
+     * Returns the provider's unique id, which is used to associate existing history entries with the provider. 
+     */
+    virtual QString id() const = 0;
 
+    /**
+     * Returns true if the given \a entry matches the specified \a searchString, and
+     * should be shown in filtered results with that search string.
+     */
+    bool matchesString( const QVariant& entry, const QString& searchString );
 
+    /**
+     * Creates a new history node for the given \a entry.
+     */
+    QgsHistoryEntryNode* createNodeForEntry( const QVariant& entry ) = 0 SIP_FACTORY;
 
+### Viewing the log
 
+When a user views the history log, the registry will call `createNodeForEntry` on the associated provider for every entry with a matching provider ID. The provider will then return a new `QgsHistoryEntryNode` for inclusion in a tree view of the log. `QgsHistoryEntryNode` can have children, allowing providers to return a structured tree for each entry. This allows flexibility in how individual providers will present history items - e.g. a provider algorithm execution entry may have child nodes for the "algorithm log", the "python command", and nodes for inputs/outputs containing child nodes for each layer used as an input or created as an output by the algorithm.
 
+### QgsHistoryEntryNode
 
+`QgsHistoryEntryNode` has a number of virtual members (in addition to members for adding/retrieving the node's children):
 
+    /**
+     * Returns a HTML formatted text string which should be shown to a user when
+     * selecting the node.
+     * Subclasses should implement this method or createWidget(), but not both.
+     */
+    virtual QString html() const;
+   
+    /**
+     * Returns a new widget which should be shown to users when selecting the node.
+     */
+    virtual QWidget* createWidget();
+
+    virtual QList< QAction* > actions();
 
 ### Example(s)
 
