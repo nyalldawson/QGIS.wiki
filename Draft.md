@@ -103,7 +103,11 @@ The `QgsAbstractHistoryProvider` class will have members:
 
 ### QgsHistoryWidget
 
-### Creating the log widget content
+A reusable widget for displaying history content will be created, `QgsHistoryWidget`. The widget will have a method to set the associated backend, i.e. either local history database or active project. History entries will always be filtered to the matching backend.
+
+The history widget will consist of a tree view of history items, along with a filter box allowing users to enter a search string to filter to history.
+
+### Creating the history widget tree
 
 When a user views the history log, the registry will call `createNodeForEntry` on the associated provider for every entry with a matching provider ID. The provider will then return a new `QgsHistoryEntryNode` for inclusion in a tree view of the log. `QgsHistoryEntryNode` can have children, allowing providers to return a structured tree for each entry. This allows flexibility in how individual providers will present history items - e.g. a provider algorithm execution entry may have child nodes for the "algorithm log", the "python command", and nodes for inputs/outputs containing child nodes for each layer used as an input or created as an output by the algorithm.
 
@@ -136,39 +140,29 @@ When a user views the history log, the registry will call `createNodeForEntry` o
      */
     virtual QList< QAction* > actions( QWidget* parent );
 
-## UI
-
-
-
-
-
 ### Application UI
 
 The local history will be visible through a new entry in the `Settings` menu. Triggering this action will open a dialog showing all local history entries.
 
+The project history will be visible through a new tab in the Project Properties dialog. Additionally, this tab will have an option to "clear" the project's history.
+
 ## Storage of history
 
+The local history will be stored in a sqlite database within the user's active profile folder.
 
+Project history will be stored directly within the project's XML (possibly project auxiliary storage could be used instead, although the api for that does not yet exist).
 
 ### Affected Files
 
-(required if applicable)
+Mostly new classes, with changes to processing to replace the existing history, log and results window with the new implementations.
 
 ## Performance Implications
 
-**(required if known at design time)**
-
-## Further Considerations/Improvements
-
-*(optional)*
+N/A
 
 ## Backwards Compatibility
 
-**(required)**
-
-## Issue Tracking ID(s)
-
-*(optional)*
+N/A
 
 ## Votes
 
