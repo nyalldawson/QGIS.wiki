@@ -75,7 +75,9 @@ The `HistoryEntryOptions` is a simple struct, used to control how the entry will
 
 When an entry is added to the registry, it is recorded to the corresponding databases (local and project, depending on the entry options specified) alongside the current timestamp, the QGIS version, the logged on user name and account name, and the entry's variant. The entry's variant is stored as XML, using `QgsXmlUtils` to convert the variant to XML.
 
-It is the responsibility of individual providers to register entries whenever applicable. E.g. the processing provider will add entries to the registry whenever an algorithm is executed through the processing toolbox, a layout export provider will add entries from the corresponding methods in QgsLayoutDesignerDialog, etc.
+It is the responsibility of individual providers to register entries whenever applicable. E.g. the processing provider will add entries to the registry whenever an algorithm is executed through the processing toolbox, a layout export provider will add entries from the corresponding methods in `QgsLayoutDesignerDialog`, etc.
+
+`QgsHistoryProviderRegistry` will also have methods for querying the history, which will return a list of corresponding entries. Querying via data time ranges, search strings, and the storage backend (either local database or active project) will be supported.
 
 ### QgsAbstractHistoryProvider
 
@@ -99,7 +101,9 @@ The `QgsAbstractHistoryProvider` class will have members:
      */
     QgsHistoryEntryNode* createNodeForEntry( const QVariant& entry ) = 0 SIP_FACTORY;
 
-### Viewing the log
+### QgsHistoryWidget
+
+### Creating the log widget content
 
 When a user views the history log, the registry will call `createNodeForEntry` on the associated provider for every entry with a matching provider ID. The provider will then return a new `QgsHistoryEntryNode` for inclusion in a tree view of the log. `QgsHistoryEntryNode` can have children, allowing providers to return a structured tree for each entry. This allows flexibility in how individual providers will present history items - e.g. a provider algorithm execution entry may have child nodes for the "algorithm log", the "python command", and nodes for inputs/outputs containing child nodes for each layer used as an input or created as an output by the algorithm.
 
@@ -110,20 +114,41 @@ When a user views the history log, the registry will call `createNodeForEntry` o
     /**
      * Returns a HTML formatted text string which should be shown to a user when
      * selecting the node.
+     *
      * Subclasses should implement this method or createWidget(), but not both.
      */
     virtual QString html() const;
    
     /**
      * Returns a new widget which should be shown to users when selecting the node.
+     * 
+     * If a nullptr is returned, the node's html() method will be called instead to
+     * create the node's content.
      */
-    virtual QWidget* createWidget();
+    virtual QWidget* createWidget() SIP_FACTORY;
 
-    virtual QList< QAction* > actions();
+    /**
+     * Returns a list of actions which users can trigger to interact with the history
+     * entry. Buttons corresponding to each action will be automatically created and
+     * shown to users.
+     *
+     * Actions should be parented to the specified \a parent widget.
+     */
+    virtual QList< QAction* > actions( QWidget* parent );
 
-### Example(s)
+## UI
 
-(optional)
+
+
+
+
+### Application UI
+
+The local history will be visible through a new entry in the `Settings` menu. Triggering this action will open a dialog showing all local history entries.
+
+## Storage of history
+
+
 
 ### Affected Files
 
