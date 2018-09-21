@@ -73,3 +73,17 @@ https://issues.qgis.org/issues/17131#note-2
 * buffer
 
 * select/extract by location and join by location: These algorithms are currently optimised for the most common use case of joining many features against a few features (e.g. joining millions on points to a localities table). Heuristics should be added to detect when a user is performing a few to many (e.g. find localities which contain points from a million point table) or many-to-many joins (e.g. joining centroid points of parcel boundaries to the polygon parcel boundaries themselves) and run optimised logic for these cases.
+
+
+
+
+
+
+*****
+
+IN PLACE
+
+
+- Port PointsLayerFromTable to feature based algorithm, allow for in-place with point input tables
+
+- Keep N biggest parts - port to in place, fix
